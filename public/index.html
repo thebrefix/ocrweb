@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ocrweb — Image to Text</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>ocrweb</h1>
+      <p>Upload an image (max 1 MB) to extract text using OCR.space.</p>
+    </header>
+
+    <form id="ocr-form" class="card">
+      <label for="image-input" class="file-label">Select Image</label>
+      <input type="file" id="image-input" accept="image/*" required>
+      <p id="file-info" class="file-info">PNG, JPG, WEBP, GIF, BMP, or TIFF up to 1 MB.</p>
+
+      <button type="submit" id="extract-btn">Extract Text</button>
+      <p id="status-msg" class="status hidden" role="status"></p>
+      <p id="error-msg" class="error hidden" role="alert"></p>
+    </form>
+
+    <section id="result-section" class="card result-section hidden">
+      <div class="result-header">
+        <h2>Extracted Text</h2>
+        <button type="button" id="copy-btn" class="secondary-btn">Copy</button>
+      </div>
+      <textarea id="result-text" rows="10" readonly placeholder="No text detected in this image."></textarea>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

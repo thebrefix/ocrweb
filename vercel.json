@@ -1,13 +1,7 @@
 {
   "functions": {
-    "api/index.py": {
+    "main.py": {
       "maxDuration": 30
     }
-  },
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index"
-    }
-  ]
+  }
 }

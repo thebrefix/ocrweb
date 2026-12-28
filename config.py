@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-OCR_SPACE_API_KEY = os.getenv("OCR_SPACE_API_KEY")
+OCR_SPACE_API_KEY = os.getenv("OCR_SPACE_API_KEY", "").strip()
 if not OCR_SPACE_API_KEY:
     raise RuntimeError("Missing OCR_SPACE_API_KEY in environment variables.")
 

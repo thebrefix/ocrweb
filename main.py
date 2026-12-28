@@ -1,4 +1,6 @@
+from pathlib import Path
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.staticfiles import StaticFiles
 from config import ALLOWED_IMAGE_TYPES, MAX_FILE_SIZE
 from services.ocr import extract_text
 
@@ -34,3 +36,8 @@ async def ocr_endpoint(file: UploadFile = File(...)):
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 
     return {"text": text}
+
+
+PUBLIC_DIR = Path(__file__).resolve().parent / "public"
+if PUBLIC_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=PUBLIC_DIR, html=True), name="public")

@@ -7,8 +7,8 @@ def extract_text(file_bytes: bytes, filename: str, content_type: str) -> str:
     data = {
         "apikey": OCR_SPACE_API_KEY,
         "language": "eng",
-        "OCREngine": 2,
-        "isOverlayRequired": False,
+        "OCREngine": "2",
+        "isOverlayRequired": "false",
     }
 
     try:

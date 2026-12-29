@@ -42,19 +42,48 @@ body {
   gap: 12px;
 }
 
-.file-label {
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-input[type="file"] {
+.drop-zone {
   width: 100%;
-  padding: 10px;
-  border: 1px dashed #cbd5e1;
+  min-height: 140px;
+  padding: 24px 16px;
+  border: 1.5px dashed #cbd5e1;
   border-radius: 8px;
   background-color: #f8fafc;
-  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.drop-zone:hover:not(.disabled),
+.drop-zone.drag-over {
+  background-color: #f1f5f9;
+  border-color: #0f172a;
+}
+
+.drop-zone:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 2px;
+}
+
+.drop-zone.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.drop-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+.drop-sub {
+  font-size: 0.85rem;
+  color: #64748b;
 }
 
 .file-info {

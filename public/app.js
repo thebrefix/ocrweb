@@ -10,9 +10,11 @@ const statusMsg = document.getElementById("status-msg");
 const errorMsg = document.getElementById("error-msg");
 const resultSection = document.getElementById("result-section");
 const resultText = document.getElementById("result-text");
+const downloadBtn = document.getElementById("download-btn");
 const copyBtn = document.getElementById("copy-btn");
 
 let selectedFile = null;
+let lastFilename = "extracted-text.txt";
 let isBusy = false;
 let dragCounter = 0;
 
@@ -61,6 +63,15 @@ function validateFile(file) {
 
 function hasFiles(event) {
   return Array.from(event.dataTransfer?.types || []).includes("Files");
+}
+
+function buildTxtFilename(file) {
+  if (!file || !file.name) {
+    return "extracted-text.txt";
+  }
+  const baseName = file.name.replace(/\.[^/.]+$/, "").trim();
+  const safeName = baseName.replace(/[<>:"/\\|?*\x00-\x1F]/g, "_").trim();
+  return `${safeName || "extracted-text"}.txt`;
 }
 
 function handleSelectedFile(file) {
@@ -162,13 +173,31 @@ form.addEventListener("submit", async (event) => {
       throw new Error(data.detail || `Request failed with status ${response.status}`);
     }
 
-    resultText.value = data.text || "";
+    const extracted = data.text || "";
+    resultText.value = extracted;
+    copyBtn.disabled = !extracted;
+    downloadBtn.disabled = !extracted;
+    lastFilename = buildTxtFilename(selectedFile);
     resultSection.classList.remove("hidden");
   } catch (err) {
     showError(err.message || "Something went wrong while extracting text.");
   } finally {
     setLoading(false);
   }
+});
+
+downloadBtn.addEventListener("click", () => {
+  if (!resultText.value) return;
+
+  const blob = new Blob([resultText.value], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = lastFilename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 copyBtn.addEventListener("click", async () => {

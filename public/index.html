@@ -29,7 +29,10 @@
     <section id="result-section" class="card result-section hidden">
       <div class="result-header">
         <h2>Extracted Text</h2>
-        <button type="button" id="copy-btn" class="secondary-btn">Copy</button>
+        <div class="result-actions">
+          <button type="button" id="download-btn" class="secondary-btn">Download .txt</button>
+          <button type="button" id="copy-btn" class="secondary-btn">Copy</button>
+        </div>
       </div>
       <textarea id="result-text" rows="10" readonly placeholder="No text detected in this image."></textarea>
     </section>

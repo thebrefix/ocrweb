@@ -124,6 +124,12 @@ button:disabled {
   background-color: #e2e8f0;
 }
 
+.secondary-btn:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
 .status {
   font-size: 0.9rem;
   color: #2563eb;
@@ -142,11 +148,18 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .result-header h2 {
   font-size: 1rem;
   font-weight: 600;
+}
+
+.result-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 textarea {
